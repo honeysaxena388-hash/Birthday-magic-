@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Birthday Surprise for Bestie</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #050b14;
+      --flower-glow: #00f2ff;
+      --accent: #ff007f;
+      --card-bg: #fffceb;
+    }
+
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Flower Background */
+    #flower-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .flower {
+      position: absolute;
+      bottom: -20px;
+      filter: drop-shadow(0 0 10px var(--flower-glow));
+      animation: bloom 4s ease-out forwards;
+    }
+
+    @keyframes bloom {
+      0% {
+        transform: scale(0) translateY(50px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 0.7;
+      }
+    }
+
+    /* Layout */
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      width: 100%;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.6s ease;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .active {
+      display: block !important;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Cake & Flame Animation */
+    .cake-container {
+      font-size: 100px;
+      position: relative;
+      margin: 30px 0;
+    }
+
+    .flame {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 24px;
+      background: orange;
+      border-radius: 50%;
+      box-shadow: 0 0 15px orange;
+      animation: flicker 0.1s infinite alternate;
+    }
+
+    .extinguished {
+      display: none !important;
+    }
+
+    @keyframes flicker {
+      from {
+        transform: translateX(-50%) scale(1);
+      }
+
+      to {
+        transform: translateX(-50%) scale(1.1);
+      }
+    }
+
+    /* Letter Styling */
+    .letter-box {
+      background: var(--card-bg);
+      color: #2c3e50;
+      padding: 25px;
+      border-radius: 5px;
+      text-align: left;
+      transform: rotate(-1deg);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      margin: 20px auto;
+    }
+
+    /* Buttons */
+    .btn-glow {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 20px var(--accent);
+      margin-top: 15px;
+    }
+
+    .btn-glow:active {
+      transform: scale(0.9);
+    }
+
+    .replay-link {
+      display: inline-block;
+      margin-top: 25px;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div id="flower-bg"></div>
+
+  <div class="content">
+
+    <div id="step-1" class="step active">
+
+      <h1 id="countdown-num" style="font-size: 6rem; margin: 0;">3</h1>
+
+      <p style="letter-spacing: 2px; opacity: 0.8;">PREPARING MAGIC...</p>
+
+    </div>
+
+    <div id="step-2" class="step">
+
+      <img src="https://media.tenor.com/6X9mY7vU-eAAAAAi/birthday-cake.gif" width="200" alt="Birthday Cake">
+
+      <h2 style="font-size: 1.8rem;">Something special is blooming...</h2>
+
+      <button class="btn-glow" onclick="startSurprise()">CLICK TO OPEN</button>
+
+    </div>
+
+    <div id="step-3" class="step">
+
+      <div class="cake-container">
+
+        🎂
+
+        <div id="candle-flame" class="flame"></div>
+
+      </div>
+
+      <h2 style="margin-bottom: 5px;">Happy Birthday, Bestie!</h2>
+
+      <p>Close your eyes, make a wish...</p>
+
+      <button class="btn-glow" onclick="blowCandle()">💨 BLOW THE CANDLE</button>
+
+    </div>
+
+    <div id="step-4" class="step">
+
+      <div class="letter-box">
+
+        <h3 style="font-family: 'Brush Script MT', cursive; color: var(--accent); margin-top: 0;">Dear Bestie,</h3>
+
+        <p style="font-style: italic; line-height: 1.5;">
+
+          Happy Birthday! I coded this little world for you because you deserve more than just a simple text.
+
+          May your year be as bright and beautiful as these flowers. You are a legendary part of my life!
+
+        </p>
+
+        <p style="text-align: right; font-weight: bold; margin-bottom: 0;">— Your first boyfriend(Honey)❤️</p>
+
+      </div>
+
+      <span class="replay-link" onclick="replaySurprise()">↺ Restart Magic</span>
+
+    </div>
+
+  </div>
+
+  <script>
+    let countInterval;
+    const flowerContainer = document.getElementById('flower-bg');
+    const flame = document.getElementById('candle-flame');
+
+    function nextStep(s) {
+      document.querySelectorAll('.step').forEach(div => div.classList.remove('active'));
+      const target = document.getElementById(`step-${s}`);
+      if (target) target.classList.add('active');
+    }
+    // Countdown Logic
+    function startTimer() {
+      let count = 3;
+      document.getElementById('countdown-num').innerText = count;
+      clearInterval(countInterval);
+      countInterval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          document.getElementById('countdown-num').innerText = count;
+        } else {
+          clearInterval(countInterval);
+          nextStep(2);
+        }
+      }, 1000);
+    }
+    // Bloom Flowers and move to Cake
+    function startSurprise() {
+      flowerContainer.innerHTML = ''; // Clear old flowers
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const f = document.createElement('div');
+          f.className = 'flower';
+          f.innerHTML = '🌸';
+          f.style.left = Math.random() * 100 + 'vw';
+          f.style.fontSize = (Math.random() * 30 + 20) + 'px';
+          flowerContainer.appendChild(f);
+        }, i * 250);
+      }
+      nextStep(3);
+    }
+    // Blow out candle with confetti
+    function blowCandle() {
+      flame.classList.add('extinguished');
+      confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: {
+          y: 0.7
+        },
+        colors: ['#ff007f', '#00f2ff', '#ffffff']
+      });
+      setTimeout(() => nextStep(4), 2000);
+    }
+    // FIXED REPLAY FUNCTION
+    function replaySurprise() {
+      // 1. Relight Flame
+      flame.classList.remove('extinguished');
+      // 2. Clear Old Flowers
+      flowerContainer.innerHTML = '';
+      // 3. Go back to start
+      nextStep(1);
+      startTimer();
+    }
+    // Start on load
+    window.onload = startTimer;
+  </script>
+
+</body>
+
+</html>
